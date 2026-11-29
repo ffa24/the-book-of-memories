@@ -1,0 +1,4032 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Book of Memories — A Celestial Garden</title>
+
+    <style>
+
+        /* ========================================
+           01. WARNA DAN PENGATURAN DASAR
+        ======================================== */
+
+        :root {
+            --gold: #c6a46a;
+            --light-gold: #f5dba3;
+            --navy: #172238;
+            --paper: #fff9ed;
+            --ink: #39271f;
+            --green: #758c69;
+            --pink: #c99bb2;
+            --lavender: #aa98c4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            overflow-x: hidden;
+            font-family: Georgia, serif;
+            color: var(--light-gold);
+            background: radial-gradient(
+                ellipse at center,
+                #414057,
+                #19243a 55%,
+                #090f1e
+            );
+        }
+
+        main {
+            position: relative;
+            width: min(96vw, 850px);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+
+        /* ========================================
+           02. LANGIT DAN BINTANG
+        ======================================== */
+
+        
+.sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+#background-moon {
+    position: fixed;
+    top: 5%;
+    right: 8%;
+    width: clamp(80px, 13vw, 150px);
+    pointer-events: none;
+    filter: drop-shadow(0 0 18px #eac98b66);
+    transition: transform 0.8s ease-out;
+}
+
+#background-moon svg {
+    width: 100%;
+    animation: moonFloat 8s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #background-moon svg {
+        animation: none;
+    }
+
+    #background-moon {
+        transition: none;
+    }
+}
+
+
+        header {
+            margin-bottom: 28px;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+
+        /* ========================================
+           03. STRUKTUR BUKU 3D
+        ======================================== */
+
+        .stage {
+            perspective: 1800px;
+        }
+
+        .book {
+            position: relative;
+            width: 100%;
+            height: clamp(440px, 65vh, 540px);
+            transform-style: preserve-3d;
+            transform: translateX(-25%);
+            touch-action: pan-y;
+        }
+
+        .sheet {
+            position: absolute;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+        }
+
+        .paper {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: clamp(14px, 3vw, 32px);
+
+            color: var(--ink);
+
+            background: radial-gradient(
+                ellipse,
+                #fff9ed,
+                #f0e3c9 75%,
+                #d8c19b
+            );
+
+            border: 1px solid #ad956c;
+            border-radius: 0 8px 8px 0;
+
+            box-shadow:
+                inset 12px 0 18px -14px #65462f,
+                3px 4px #b39b75;
+
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .paper::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid #b49b7077;
+            pointer-events: none;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            border-radius: 8px 0 0 8px;
+
+            box-shadow:
+                inset -12px 0 18px -14px #65462f,
+                -3px 4px #b39b75;
+        }
+
+
+        /* ========================================
+           04. SAMPUL BUKU
+        ======================================== */
+
+        .cover {
+            color: var(--light-gold);
+
+            background: radial-gradient(
+                ellipse,
+                #394861,
+                #172238 65%,
+                #0c1526
+            );
+
+            border: 2px solid var(--gold);
+        }
+
+        .cover::after {
+            inset: 9px;
+            border: 3px double var(--gold);
+        }
+
+        .cover h2 {
+            font-style: normal;
+            letter-spacing: 2px;
+            line-height: 1.5;
+        }
+
+        .cover p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .cover .art {
+            height: 145px;
+            visibility: visible;
+            opacity: 1;
+            transform: none;
+        }
+
+
+        /* ========================================
+           05. TIPOGRAFI HALAMAN
+        ======================================== */
+
+        h2 {
+            margin: 10px 0;
+            font-size: clamp(15px, 3vw, 26px);
+            font-weight: normal;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        small {
+            font-size: 8px;
+            letter-spacing: 1.5px;
+        }
+
+        .body {
+            width: 100%;
+            margin: 12px 0;
+            font-size: clamp(11px, 1.7vw, 14px);
+            line-height: 1.8;
+            text-align: justify;
+            overflow-wrap: break-word;
+        }
+
+        .word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .letter {
+            opacity: 0;
+        }
+
+        .letter.on {
+            opacity: 1;
+        }
+
+        .rule {
+            color: #a68851;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .num {
+            position: absolute;
+            bottom: 14px;
+            font-size: 9px;
+            color: #9a8056;
+        }
+
+
+        /* ========================================
+           06. ORNAMEN VINTAGE
+        ======================================== */
+
+        .corner {
+            position: absolute;
+            font-size: 21px;
+            color: #ac8b50;
+            pointer-events: none;
+        }
+
+        .tl {
+            top: 10px;
+            left: 12px;
+        }
+
+        .tr {
+            top: 10px;
+            right: 12px;
+            transform: scaleX(-1);
+        }
+
+        .bl {
+            bottom: 10px;
+            left: 12px;
+            transform: scaleY(-1);
+        }
+
+        .br {
+            bottom: 10px;
+            right: 12px;
+            transform: scale(-1);
+        }
+
+
+        /* ========================================
+           07. ILUSTRASI DAN ANIMASI
+        ======================================== */
+
+        .art {
+            display: block;
+            width: 100%;
+            max-width: 210px;
+            height: 115px;
+            flex-shrink: 0;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(8px);
+
+            transition:
+                opacity 1.5s ease,
+                transform 1.5s ease;
+        }
+
+        .live .art {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .live .motion,
+        .cover .motion {
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .live .spin,
+        .cover .spin {
+            transform-origin: 90px 60px;
+            animation: spinning 30s linear infinite;
+        }
+
+        .live .glow,
+        .cover .glow {
+            animation: glowing 2s ease-in-out infinite alternate;
+        }
+
+        .live .bloom {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: blooming 2.5s ease both;
+        }
+
+        .live .sway {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: swaying 4s ease-in-out infinite;
+        }
+
+        .live .rain {
+            animation: raining 1.5s linear infinite;
+        }
+
+        .live .wing {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: fluttering 1.2s ease-in-out infinite;
+        }
+
+        .live .constellation {
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            animation: drawing 4s ease forwards;
+        }
+
+        .paused * {
+            animation-play-state: paused !important;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-7px); }
+        }
+
+        @keyframes spinning {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glowing {
+            from { opacity: 0.35; }
+            to   { opacity: 1; }
+        }
+
+        @keyframes blooming {
+            from {
+                transform: scale(0.05);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes swaying {
+            0%, 100% { transform: rotate(-3deg); }
+            50%      { transform: rotate(3deg); }
+        }
+
+        @keyframes raining {
+            from {
+                transform: translateY(-8px);
+                opacity: 0;
+            }
+            30% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fluttering {
+            0%, 100% { transform: scaleX(1); }
+            50%      { transform: scaleX(0.4); }
+        }
+
+        @keyframes drawing {
+            to { stroke-dashoffset: 0; }
+        }
+
+
+        /* ========================================
+           08. BAYANGAN SAAT MEMBALIK HALAMAN
+        ======================================== */
+
+        .shade {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+
+            background: linear-gradient(
+                90deg,
+                #3c281c99,
+                transparent
+            );
+
+            pointer-events: none;
+        }
+
+
+        /* ========================================
+           09. NAVIGASI BUKU
+        ======================================== */
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+
+            border: 1px solid #b99a65;
+            border-radius: 24px;
+
+            background: #18243b;
+            color: var(--light-gold);
+
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #34415b;
+        }
+
+        button:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        #count {
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .hint {
+            margin-top: 24px;
+            font-size: 11px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .progress {
+            width: 60%;
+            height: 2px;
+            margin: 20px auto;
+            background: #ffffff22;
+        }
+
+        .progress i {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.5s;
+        }
+
+
+        /* ========================================
+           10. TAMPILAN MOBILE
+        ======================================== */
+
+        @media (max-width: 480px) {
+
+            main {
+                width: 97vw;
+            }
+
+            .book {
+                height: 390px;
+            }
+
+            .paper {
+                padding: 20px 14px;
+            }
+
+            .art {
+                height: 90px;
+            }
+
+            .cover .art {
+                height: 110px;
+            }
+
+            .body {
+                font-size: 11px;
+                line-height: 1.65;
+            }
+
+            h2 {
+                font-size: 15px;
+            }
+
+            small {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            .corner {
+                font-size: 16px;
+            }
+
+        }
+
+        @media (max-width: 340px) {
+
+            .book {
+                height: 540px;
+            }
+
+            .paper {
+                padding: 18px 11px;
+            }
+
+            .art {
+                height: 75px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .sky *,
+            .live *,
+            .cover * {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ========================================
+         11. LATAR LANGIT
+    ========================================= -->
+
+    
+<canvas class="sky" id="nightSky"></canvas>
+
+<div id="background-moon" aria-hidden="true">
+
+    <svg viewBox="0 0 120 120">
+
+        <defs>
+
+            <linearGradient id="goldmoon"
+                x1="0" y1="0" x2="1" y2="1">
+
+                <stop stop-color="#fff5d7"/>
+
+                <stop offset=".48"
+                    stop-color="#e8d09b"/>
+
+                <stop offset="1"
+                    stop-color="#b88e54"/>
+
+            </linearGradient>
+
+            <clipPath id="moonClip">
+
+                <path d="
+                    M76 8
+                    A52 52 0 1 0 111 80
+                    A47 47 0 0 1 76 8Z
+                "/>
+
+            </clipPath>
+
+        </defs>
+
+        <path
+            d="
+                M76 8
+                A52 52 0 1 0 111 80
+                A47 47 0 0 1 76 8Z
+            "
+            fill="url(#goldmoon)"
+            stroke="#f5e5bd"
+            stroke-width=".65"
+        />
+
+        <g clip-path="url(#moonClip)"
+            fill="#9e784d"
+            opacity=".16">
+
+            <ellipse cx="31" cy="46" rx="12" ry="9"/>
+            <ellipse cx="47" cy="83" rx="15" ry="10"/>
+            <circle cx="20" cy="68" r="6"/>
+            <circle cx="69" cy="101" r="8"/>
+            <circle cx="37" cy="26" r="5"/>
+            <circle cx="30" cy="87" r="4"/>
+
+        </g>
+
+    </svg>
+
+</div>
+
+
+
+    <!-- ========================================
+         12. TAMPILAN UTAMA
+    ========================================= -->
+
+    <main>
+
+        <header>
+            ✧ A CELESTIAL GARDEN ✧
+        </header>
+
+        <div class="stage">
+            <div class="book"></div>
+        </div>
+
+        <div class="hint"></div>
+
+        <div class="controls">
+
+            <button id="prev">❮</button>
+
+            <span id="count">Cover</span>
+
+            <button id="next">Buka Buku</button>
+
+            <button id="skip">Baca Semua</button>
+
+        </div>
+
+        <div class="progress">
+            <i></i>
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         13. MUSIK LATAR OTOMATIS
+
+         GANTI musik.mp3 DENGAN FILE MUSIKMU.
+
+         Jika menggunakan Base64:
+         src="data:audio/mpeg;base64,KODE_MUSIK"
+
+         Tidak ada tombol musik di layar.
+    ========================================= -->
+
+    <audio
+        id="bgMusic"
+        src="music.mp3"
+        loop
+        preload="auto">
+    </audio>
+
+
+    <script>
+
+        "use strict";
+
+
+        /* ========================================
+           14. PENGATURAN UTAMA
+        ======================================== */
+
+        const CONFIG = {
+
+            musicVolume: 0.4,
+
+            musicFadeIn: 3000,
+
+            musicFadeOut: 2600,
+
+            coverDuration: 2600,
+
+            pageDuration: 1600,
+
+            typingSpeed: 32,
+
+            leftPageDelay: 350,
+
+            rightPageDelay: 900
+
+        };
+
+
+        /* ========================================
+           15. MUSIK OTOMATIS
+        ======================================== */
+
+        const bgMusic = document.getElementById("bgMusic");
+
+        let fadeId = 0;
+        let audioToken = 0;
+
+        bgMusic.volume = 0;
+        bgMusic.loop = true;
+
+
+        function fadeMusic(target, duration, stop = false) {
+
+            cancelAnimationFrame(fadeId);
+
+            const initial = bgMusic.volume;
+            const start = performance.now();
+
+            function update(now) {
+
+                const progress = Math.min(
+                    1,
+                    (now - start) / Math.max(1, duration)
+                );
+
+                bgMusic.volume =
+                    initial + (target - initial) * progress;
+
+                if (progress < 1) {
+
+                    fadeId = requestAnimationFrame(update);
+
+                } else if (stop) {
+
+                    bgMusic.pause();
+
+                }
+
+            }
+
+            fadeId = requestAnimationFrame(update);
+
+        }
+
+
+        function startMusic() {
+
+            const currentToken = ++audioToken;
+
+            cancelAnimationFrame(fadeId);
+
+            bgMusic.volume = 0;
+
+            bgMusic.play()
+
+                .then(() => {
+
+                    if (currentToken !== audioToken) return;
+
+                    fadeMusic(
+                        CONFIG.musicVolume,
+                        CONFIG.musicFadeIn
+                    );
+
+                })
+
+                .catch(error => {
+
+                    console.warn(
+                        "Musik belum dapat diputar.",
+                        error
+                    );
+
+                });
+
+        }
+
+
+        function stopMusic() {
+
+            audioToken++;
+
+            fadeMusic(
+                0,
+                CONFIG.musicFadeOut,
+                true
+            );
+
+        }
+
+
+        /* ========================================
+           16. NARASI LENGKAP 24 HALAMAN
+        ======================================== */
+
+        const entries = [
+
+            {
+                chapter: "PROLOGUE",
+                title: "Once Upon a Star",
+                text: "Konon, sebelum sebuah kisah dimulai, semesta lebih dahulu menyalakan sebuah bintang. Barangkali, salah satu cahaya itu adalah kamu."
+            },
+
+            {
+                chapter: "CHAPTER I",
+                title: "The Beginning",
+                text: "Pada suatu hari di penghujung tahun, 1 Desember 1995, Bandung menjadi saksi ketika semesta menitipkan sebuah jiwa kecil kepada dunia."
+            },
+
+            {
+                chapter: "",
+                title: "A Little Miracle",
+                text: "Sepasang mata kecil terbuka, sepasang tangan mungil menggenggam udara. Tanpa disadari, sebuah keajaiban telah menemukan rumahnya."
+            },
+
+            {
+                chapter: "CHAPTER II",
+                title: "The First Bloom",
+                text: "Seperti kelopak yang perlahan merekah, kamu tumbuh di antara pelukan, doa, dan waktu yang tak pernah belajar untuk berhenti."
+            },
+
+            {
+                chapter: "",
+                title: "Little Wonders",
+                text: "Andai waktu dapat dilipat seperti selembar kertas, mungkin kita bisa kembali pada hari-hari ketika kebahagiaan begitu sederhana."
+            },
+
+            {
+                chapter: "CHAPTER III",
+                title: "The Passing Seasons",
+                text: "Musim demi musim berlalu. Tanpa permisi, waktu mengubah seorang gadis kecil menjadi perempuan dengan begitu banyak cerita di balik senyumnya."
+            },
+
+            {
+                chapter: "",
+                title: "The Quiet Rain",
+                text: "Barangkali ada hujan yang tak pernah kamu ceritakan, dan air mata yang jatuh tanpa seorang pun mengetahuinya. Namun, lihatlah, kamu masih bertumbuh."
+            },
+
+            {
+                chapter: "CHAPTER IV",
+                title: "The Garden of Memories",
+                text: "Di suatu sudut dalam ingatan, masa kecil kita masih berlarian. Tak mengenal usia, tak mengenal perpisahan, dan tak pernah benar-benar menjadi masa lalu."
+            },
+
+            {
+                chapter: "",
+                title: "Things We Keep",
+                text: "Pada akhirnya, bukan kemegahan dunia yang paling ingin kita simpan, melainkan tawa sederhana bersama orang-orang yang membuat hidup terasa seperti rumah."
+            },
+
+            {
+                chapter: "CHAPTER V",
+                title: "Written in the Stars",
+                text: "Di antara gugusan bintang yang membentang, semoga selalu ada satu cahaya yang menuntunmu ketika dunia membuatmu kehilangan arah."
+            },
+
+            {
+                chapter: "",
+                title: "A Sky Full of Dreams",
+                text: "Jangan biarkan dunia yang begitu luas membuat impianmu terasa kecil. Bahkan langit pun tak pernah meminta bintang untuk berhenti bersinar."
+            },
+
+            {
+                chapter: "CHAPTER VI",
+                title: "A Whisper from the Moon",
+                text: "Jika suatu malam terasa terlalu panjang, pandanglah bulan. Ia mengajarkan bahwa sesuatu yang tidak utuh pun tetap mampu terlihat begitu indah."
+            },
+
+            {
+                chapter: "",
+                title: "Even in Darkness",
+                text: "Kamu tidak harus selalu menjadi cahaya bagi semua orang. Sesekali, izinkan dirimu menjadi malam yang sunyi, tanpa perlu menjelaskan mengapa."
+            },
+
+            {
+                chapter: "CHAPTER VII",
+                title: "The Secret Garden",
+                text: "Semoga di tengah riuhnya kehidupan, kamu memiliki sebuah taman kecil di dalam hati, tempat segala lelah boleh rebah dan segala luka boleh beristirahat."
+            },
+
+            {
+                chapter: "",
+                title: "The Art of Blooming",
+                text: "Jangan risau jika bunga-bunga lain telah lebih dahulu mekar. Semesta tidak pernah menciptakan musim yang sama untuk setiap kehidupan."
+            },
+
+            {
+                chapter: "CHAPTER VIII",
+                title: "A Flower for You",
+                text: "Seandainya setiap doa dapat menjelma bunga, akan kutanam sebuah taman yang tak mengenal musim gugur, hanya untukmu."
+            },
+
+            {
+                chapter: "",
+                title: "A Star for You",
+                text: "Seandainya harapan dapat kugantungkan di langit, akan kupenuhi malam dengan bintang-bintang yang membawa namamu dalam setiap doanya."
+            },
+
+            {
+                chapter: "",
+                title: "A Moon for You",
+                text: "Semoga sejauh apa pun kehidupan membawamu pergi, selalu ada tempat untuk pulang, dan seseorang yang menyambutmu tanpa bertanya mengapa kamu begitu lelah."
+            },
+
+            {
+                chapter: "CHAPTER IX",
+                title: "Thirty-One Springs",
+                text: "Tiga puluh satu tahun telah dituliskan oleh waktu. Entah berapa banyak luka yang telah sembuh, berapa banyak mimpi yang tumbuh, dan berapa banyak keberanian yang tak pernah disaksikan dunia."
+            },
+
+            {
+                chapter: "",
+                title: "Make a Wish",
+                text: "Pejamkan matamu. Untuk sekali ini, mintalah sesuatu hanya untuk dirimu sendiri. Biarkan semesta mendengarkan segala yang selama ini tak sempat kamu ucapkan."
+            },
+
+            {
+                chapter: "CHAPTER X",
+                title: "Dear Sister",
+                text: "Mungkin aku bukan adik yang pandai merangkai perasaan. Namun, jika hidup dapat diulang dari awal, aku tetap ingin dilahirkan sebagai adikmu."
+            },
+
+            {
+                chapter: "",
+                title: "A Little Prayer",
+                text: "Semoga usia yang baru memperlakukanmu dengan lebih lembut. Semoga bahagia tak lagi sekadar persinggahan, melainkan sesuatu yang memilih untuk menetap."
+            },
+
+            {
+                chapter: "",
+                title: "With Love, Your Brother",
+                text: "Jika kelak waktu membawa kita semakin jauh dari masa kecil, semoga kamu tidak pernah lupa bahwa di suatu tempat, ada seorang adik yang selalu mendoakanmu dalam diam."
+            },
+
+            {
+                chapter: "EPILOGUE",
+                title: "Happy Birthday, Firdha",
+                text: "Selamat menapaki usia ke-31. Mekarlah tanpa takut, bersinarlah tanpa ragu, dan hiduplah sebahagia yang selama ini kamu doakan. Semoga semesta selalu lembut kepadamu."
+            }
+
+        ];
+
+
+        /* ========================================
+           17. INISIALISASI ELEMEN
+        ======================================== */
+
+        const $ = selector => document.querySelector(selector);
+
+        const book = $(".book");
+        const prev = $("#prev");
+        const next = $("#next");
+        const skip = $("#skip");
+
+        const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        const wait = ms => new Promise(
+            resolve => setTimeout(resolve, ms)
+        );
+
+
+        /* ========================================
+           18. MEMBUAT LANGIT BERBINTANG
+        ======================================== */
+
+        
+// ========================================
+// BACKGROUND CELESTIAL GARDEN INTERAKTIF
+// ========================================
+
+const skyCanvas = $("#nightSky");
+const skyCtx = skyCanvas.getContext("2d");
+const skyMoon = $("#background-moon");
+
+let skyWidth;
+let skyHeight;
+
+let skyStars = [];
+let skyPetals = [];
+let skyParticles = [];
+let skyFlowers = [];
+let skyFireflies = [];
+let skyShootingStars = [];
+
+let skyPointer = {
+    x: -1000,
+    y: -1000
+};
+
+const skyRandom = (min, max) =>
+    min + Math.random() * (max - min);
+
+
+// ========================================
+// UKURAN BACKGROUND
+// ========================================
+
+function resizeSky() {
+
+    skyWidth = window.innerWidth;
+    skyHeight = window.innerHeight;
+
+    const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    skyCanvas.width = skyWidth * ratio;
+    skyCanvas.height = skyHeight * ratio;
+
+    skyCtx.setTransform(
+        ratio, 0, 0, ratio, 0, 0
+    );
+
+    skyStars = Array.from(
+        { length: 100 },
+        () => ({
+            x: skyRandom(0, skyWidth),
+            y: skyRandom(0, skyHeight),
+            radius: skyRandom(0.3, 1.5),
+            phase: skyRandom(0, 6)
+        })
+    );
+
+    skyPetals = Array.from(
+        { length: 20 },
+        () => ({
+            x: skyRandom(0, skyWidth),
+            y: skyRandom(0, skyHeight),
+            size: skyRandom(2, 5),
+            speed: skyRandom(0.2, 0.6),
+            phase: skyRandom(0, 6)
+        })
+    );
+
+    skyFireflies = Array.from(
+        { length: 15 },
+        () => ({
+            x: skyRandom(0, skyWidth),
+            y: skyRandom(skyHeight * 0.4, skyHeight),
+            phase: skyRandom(0, 6)
+        })
+    );
+
+}
+
+resizeSky();
+
+window.addEventListener("resize", resizeSky);
+
+
+// ========================================
+// BENTUK BINTANG
+// ========================================
+
+function skySparkle(x, y, radius, alpha) {
+
+    skyCtx.save();
+
+    skyCtx.globalAlpha = Math.max(
+        0, Math.min(1, alpha)
+    );
+
+    skyCtx.fillStyle = "#ffe1a2";
+
+    skyCtx.beginPath();
+
+    skyCtx.moveTo(x, y - radius * 2);
+
+    skyCtx.quadraticCurveTo(
+        x, y, x + radius * 2, y
+    );
+
+    skyCtx.quadraticCurveTo(
+        x, y, x, y + radius * 2
+    );
+
+    skyCtx.quadraticCurveTo(
+        x, y, x - radius * 2, y
+    );
+
+    skyCtx.quadraticCurveTo(
+        x, y, x, y - radius * 2
+    );
+
+    skyCtx.fill();
+    skyCtx.restore();
+
+}
+
+
+// ========================================
+// BINTANG DAN RASI INTERAKTIF
+// ========================================
+
+function renderSkyStars(time) {
+
+    for (const s of skyStars) {
+
+        const distance = Math.hypot(
+            s.x - skyPointer.x,
+            s.y - skyPointer.y
+        );
+
+        const nearby = distance < 80;
+
+        const brightness = nearby
+            ? 1
+            : 0.3 + 0.6 *
+              (1 + Math.sin(time + s.phase)) / 2;
+
+        skySparkle(
+            s.x,
+            s.y,
+            s.radius * (nearby ? 1.7 : 1),
+            brightness
+        );
+
+        if (nearby) {
+
+            skyCtx.strokeStyle = "#e4c89144";
+            skyCtx.lineWidth = 0.6;
+
+            skyCtx.beginPath();
+
+            skyCtx.moveTo(s.x, s.y);
+
+            skyCtx.lineTo(
+                skyPointer.x,
+                skyPointer.y
+            );
+
+            skyCtx.stroke();
+
+        }
+
+    }
+
+}
+
+
+// ========================================
+// KELOPAK BUNGA BERJATUHAN
+// ========================================
+
+function renderSkyPetals(time, delta) {
+
+    for (const p of skyPetals) {
+
+        p.y += p.speed * delta;
+
+        p.x += Math.sin(
+            time + p.phase
+        ) * 0.35 * delta;
+
+        if (p.y > skyHeight + 10) {
+
+            p.y = -10;
+            p.x = skyRandom(0, skyWidth);
+
+        }
+
+        skyCtx.save();
+
+        skyCtx.translate(p.x, p.y);
+
+        skyCtx.rotate(
+            time * 0.4 + p.phase
+        );
+
+        skyCtx.fillStyle = "#d3a0b888";
+
+        skyCtx.beginPath();
+
+        skyCtx.ellipse(
+            0, 0,
+            p.size,
+            p.size * 0.45,
+            0, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+        skyCtx.restore();
+
+    }
+
+}
+
+
+// ========================================
+// KUNANG-KUNANG
+// ========================================
+
+function renderSkyFireflies(time) {
+
+    for (const f of skyFireflies) {
+
+        const x = f.x +
+            Math.sin(time * 0.7 + f.phase) * 20;
+
+        const y = f.y +
+            Math.cos(time * 0.6 + f.phase) * 15;
+
+        skyCtx.shadowColor = "#ffe1a2";
+        skyCtx.shadowBlur = 12;
+
+        skySparkle(
+            x, y, 1.3,
+            0.3 + 0.5 *
+            (1 + Math.sin(time * 2 + f.phase)) / 2
+        );
+
+        skyCtx.shadowBlur = 0;
+
+    }
+
+}
+
+
+// ========================================
+// BINTANG JATUH
+// ========================================
+
+function renderShootingStars(delta) {
+
+    if (Math.random() < 0.004 * delta) {
+
+        skyShootingStars.push({
+
+            x: skyRandom(
+                skyWidth * 0.3,
+                skyWidth
+            ),
+
+            y: skyRandom(
+                0,
+                skyHeight * 0.4
+            ),
+
+            life: 1
+
+        });
+
+    }
+
+    for (const s of skyShootingStars) {
+
+        s.x -= 3 * delta;
+        s.y += 1.7 * delta;
+        s.life -= 0.015 * delta;
+
+        const gradient =
+            skyCtx.createLinearGradient(
+                s.x, s.y,
+                s.x + 65, s.y - 37
+            );
+
+        gradient.addColorStop(
+            0,
+            `rgba(255,230,180,${Math.max(0, s.life)})`
+        );
+
+        gradient.addColorStop(
+            1, "transparent"
+        );
+
+        skyCtx.strokeStyle = gradient;
+        skyCtx.lineWidth = 1.4;
+
+        skyCtx.beginPath();
+
+        skyCtx.moveTo(s.x, s.y);
+
+        skyCtx.lineTo(
+            s.x + 65,
+            s.y - 37
+        );
+
+        skyCtx.stroke();
+
+    }
+
+    skyShootingStars =
+        skyShootingStars.filter(
+            s => s.life > 0
+        );
+
+}
+
+
+// ========================================
+// PERCIKAN CAHAYA MAGIS
+// ========================================
+
+function createSkyBurst(x, y, amount = 30) {
+
+    for (let i = 0; i < amount; i++) {
+
+        const angle = skyRandom(
+            0, Math.PI * 2
+        );
+
+        const speed = skyRandom(0.5, 3);
+
+        skyParticles.push({
+
+            x,
+            y,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed,
+
+            life: 1,
+
+            radius: skyRandom(0.7, 2)
+
+        });
+
+    }
+
+    skyParticles = skyParticles.slice(-150);
+
+}
+
+
+function renderSkyParticles(delta) {
+
+    for (const p of skyParticles) {
+
+        p.x += p.vx * delta;
+        p.y += p.vy * delta;
+        p.life -= 0.018 * delta;
+
+        skySparkle(
+            p.x, p.y,
+            p.radius,
+            p.life
+        );
+
+    }
+
+    skyParticles = skyParticles.filter(
+        p => p.life > 0
+    );
+
+}
+
+
+// ========================================
+// BUNGA MAGIS SAAT DISENTUH
+// ========================================
+
+function createSkyFlower(x, y) {
+
+    skyFlowers.push({
+
+        x,
+        y,
+
+        birth: performance.now(),
+
+        color: [
+            "#d3a0b8",
+            "#b4a2d6",
+            "#e8c78b"
+        ][Math.floor(Math.random() * 3)]
+
+    });
+
+    skyFlowers = skyFlowers.slice(-20);
+
+}
+
+
+function renderSkyFlowers(timestamp) {
+
+    for (const f of skyFlowers) {
+
+        const age =
+            (timestamp - f.birth) / 1000;
+
+        const growth = Math.max(
+            0, Math.min(1, age / 1.4)
+        );
+
+        const alpha = Math.max(
+            0, Math.min(1, (12 - age) / 3)
+        );
+
+        skyCtx.save();
+
+        skyCtx.translate(f.x, f.y);
+
+        skyCtx.globalAlpha = alpha;
+
+        skyCtx.scale(growth, growth);
+
+        // Tangkai
+
+        skyCtx.strokeStyle = "#91a58a";
+        skyCtx.lineWidth = 1.3;
+
+        skyCtx.beginPath();
+
+        skyCtx.moveTo(0, 28);
+
+        skyCtx.quadraticCurveTo(
+            -8, 13, 0, 0
+        );
+
+        skyCtx.stroke();
+
+        // Daun
+
+        skyCtx.fillStyle = "#91a58a";
+
+        skyCtx.beginPath();
+
+        skyCtx.ellipse(
+            -5, 17, 7, 2.5,
+            0.5, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+
+        // Kelopak
+
+        skyCtx.fillStyle = f.color;
+        skyCtx.shadowColor = f.color;
+        skyCtx.shadowBlur = 8;
+
+        for (let i = 0; i < 7; i++) {
+
+            skyCtx.save();
+
+            skyCtx.rotate(
+                i * Math.PI * 2 / 7
+            );
+
+            skyCtx.beginPath();
+
+            skyCtx.ellipse(
+                0, -8, 4, 8,
+                0, 0, Math.PI * 2
+            );
+
+            skyCtx.fill();
+
+            skyCtx.restore();
+
+        }
+
+        // Tengah bunga
+
+        skyCtx.fillStyle = "#ffe2a0";
+
+        skyCtx.beginPath();
+
+        skyCtx.arc(
+            0, 0, 4, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+
+        skyCtx.restore();
+
+    }
+
+    skyFlowers = skyFlowers.filter(
+        f => timestamp - f.birth < 12000
+    );
+
+}
+
+
+// ========================================
+// KUPU-KUPU BETERBANGAN
+// ========================================
+
+function renderSkyButterflies(time) {
+
+    for (let i = 0; i < 4; i++) {
+
+        const x =
+            skyWidth * (0.12 + i * 0.25) +
+            Math.sin(time * 0.6 + i * 2) * 30;
+
+        const y =
+            skyHeight * (0.25 + i * 0.18) +
+            Math.cos(time * 0.9 + i) * 25;
+
+        const wing =
+            3 + Math.abs(
+                Math.sin(time * 5 + i)
+            ) * 7;
+
+        skyCtx.save();
+
+        skyCtx.translate(x, y);
+
+        skyCtx.rotate(
+            Math.sin(time * 0.5 + i) * 0.3
+        );
+
+        skyCtx.fillStyle = "#c6a8dcaa";
+        skyCtx.shadowColor = "#c6a8dc";
+        skyCtx.shadowBlur = 8;
+
+        skyCtx.beginPath();
+
+        skyCtx.ellipse(
+            -wing * 0.6, -2,
+            wing, 5,
+            -0.5, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+
+        skyCtx.beginPath();
+
+        skyCtx.ellipse(
+            wing * 0.6, -2,
+            wing, 5,
+            0.5, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+
+        skyCtx.fillStyle = "#e8d4aa";
+
+        skyCtx.beginPath();
+
+        skyCtx.ellipse(
+            0, 0, 1, 6,
+            0, 0, Math.PI * 2
+        );
+
+        skyCtx.fill();
+
+        skyCtx.restore();
+
+    }
+
+}
+
+
+
+
+
+// ========================================
+// MAKHLUK MAGIS TERBANG
+// ========================================
+
+let flyingDust = [];
+let lastFlyingDust = -1;
+
+const flyingCreatures = Array.from(
+    { length: 7 },
+
+    (_, i) => ({
+
+        phase: i * 1.8,
+
+        speed: 0.025 + i * 0.004,
+
+        size: 0.7 + Math.random() * 0.5,
+
+        color: [
+            "#d9b4e9",
+            "#f6d99d",
+            "#b5c8ed",
+            "#e6b4c5"
+        ][i % 4],
+
+        direction: i % 2 === 0 ? 1 : -1,
+
+        type: i % 3
+
+    })
+);
+
+
+function renderFlyingCreatures(time) {
+
+    if (reduced) return;
+
+    const emitDust =
+        time - lastFlyingDust >= 0.035;
+
+    if (emitDust) {
+        lastFlyingDust = time;
+    }
+
+    for (let i = 0; i < flyingCreatures.length; i++) {
+
+        const creature = flyingCreatures[i];
+
+        const progress = (
+            time * creature.speed +
+            creature.phase
+        ) % 1.3;
+
+        let x =
+            progress * skyWidth -
+            skyWidth * 0.15;
+
+        if (creature.direction === -1) {
+
+            x = skyWidth - x;
+
+        }
+
+        const y =
+            skyHeight * (0.12 + i * 0.12) +
+            Math.sin(
+                time * 0.8 + creature.phase
+            ) * 35;
+
+
+        // Jejak debu keemasan
+
+        if (emitDust) {
+
+            flyingDust.push({
+                x,
+                y,
+                birth: time
+            });
+
+        }
+
+
+        skyCtx.save();
+
+        skyCtx.translate(x, y);
+
+        skyCtx.scale(
+            creature.size,
+            creature.size
+        );
+
+        skyCtx.rotate(
+            Math.sin(time + creature.phase) * 0.3
+        );
+
+        skyCtx.fillStyle = creature.color;
+
+        skyCtx.shadowColor = creature.color;
+
+        skyCtx.shadowBlur = 12;
+
+
+        const wing =
+            3 + Math.abs(
+                Math.sin(time * 9 + i)
+            ) * 9;
+
+
+        // Sayap kiri dan kanan
+
+        for (const side of [-1, 1]) {
+
+            skyCtx.beginPath();
+
+            skyCtx.ellipse(
+                side * wing * 0.7,
+                -4,
+                wing,
+                5,
+                side * 0.55,
+                0,
+                Math.PI * 2
+            );
+
+            skyCtx.fill();
+
+
+            // Sayap bagian bawah
+
+            skyCtx.beginPath();
+
+            skyCtx.ellipse(
+                side * wing * 0.45,
+                4,
+                wing * 0.65,
+                3,
+                side * -0.4,
+                0,
+                Math.PI * 2
+            );
+
+            skyCtx.fill();
+
+        }
+
+
+        // Tubuh makhluk magis
+
+        skyCtx.fillStyle = "#fff0c8";
+
+        if (creature.type === 0) {
+
+            // Kupu-kupu
+
+            skyCtx.beginPath();
+
+            skyCtx.ellipse(
+                0, 0,
+                1.5, 6,
+                0, 0, Math.PI * 2
+            );
+
+            skyCtx.fill();
+
+        } else if (creature.type === 1) {
+
+            // Peri cahaya
+
+            skyCtx.beginPath();
+
+            skyCtx.arc(
+                0, 0, 3,
+                0, Math.PI * 2
+            );
+
+            skyCtx.fill();
+
+        } else {
+
+            // Bintang bersayap
+
+            skySparkle(0, 0, 3, 1);
+
+        }
+
+        skyCtx.restore();
+
+    }
+
+
+    // Animasi jejak cahaya
+
+    for (const particle of flyingDust) {
+
+        const life =
+            1 - (time - particle.birth) / 1.2;
+
+        if (life > 0) {
+
+            skySparkle(
+                particle.x,
+                particle.y,
+                1.1 * life,
+                life * 0.65
+            );
+
+        }
+
+    }
+
+    flyingDust = flyingDust.filter(
+        particle => time - particle.birth < 1.2
+    );
+
+    flyingDust = flyingDust.slice(-250);
+
+}
+
+      
+
+
+      
+
+// ========================================
+// INTERAKSI JARI DAN KURSOR
+// ========================================
+
+function updateSkyPointer(event) {
+
+    skyPointer.x = event.clientX;
+    skyPointer.y = event.clientY;
+
+    if (reduced) return;
+
+    const x =
+        (skyPointer.x / skyWidth - 0.5) * 13;
+
+    const y =
+        (skyPointer.y / skyHeight - 0.5) * 10;
+
+    skyMoon.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+}
+
+
+window.addEventListener(
+    "pointermove",
+    event => {
+
+        updateSkyPointer(event);
+
+        if (reduced) return;
+
+        if (event.target.closest(".paper, button")) {
+            return;
+        }
+
+        createSkyBurst(
+            skyPointer.x,
+            skyPointer.y,
+            1
+        );
+
+    },
+    { passive: true }
+);
+
+
+window.addEventListener(
+    "pointerdown",
+    event => {
+
+        updateSkyPointer(event);
+
+        if (reduced) return;
+
+        if (event.target.closest(".paper, button")) {
+            return;
+        }
+
+        createSkyBurst(
+            skyPointer.x,
+            skyPointer.y,
+            30
+        );
+
+        createSkyFlower(
+            skyPointer.x,
+            skyPointer.y
+        );
+
+    },
+    { passive: true }
+);
+
+
+function resetSkyPointer() {
+
+    skyPointer.x = -1000;
+    skyPointer.y = -1000;
+
+    skyMoon.style.transform = "none";
+
+}
+
+document.addEventListener(
+    "pointerleave",
+    resetSkyPointer
+);
+
+window.addEventListener(
+    "pointerup",
+    event => {
+
+        if (event.pointerType !== "mouse") {
+
+            resetSkyPointer();
+
+        }
+
+    }
+);
+
+window.addEventListener(
+    "pointercancel",
+    resetSkyPointer
+);
+
+
+// ========================================
+// MENJALANKAN SEMUA ANIMASI
+// ========================================
+
+let lastSkyFrame = 0;
+
+function animateSky(timestamp) {
+
+    const delta = lastSkyFrame
+        ? Math.min(
+            (timestamp - lastSkyFrame) / 16.67,
+            2
+        )
+        : 1;
+
+    lastSkyFrame = timestamp;
+
+    const time = reduced
+        ? 0
+        : timestamp / 1000;
+
+    skyCtx.clearRect(
+        0, 0,
+        skyWidth,
+        skyHeight
+    );
+
+    renderSkyStars(time);
+
+    renderSkyPetals(
+        time,
+        reduced ? 0 : delta
+    );
+
+    renderSkyFireflies(time);
+
+    renderFlyingCreatures(time);
+
+    if (!reduced) {
+
+        renderShootingStars(delta);
+
+        renderSkyParticles(delta);
+
+        renderSkyFlowers(timestamp);
+
+    }
+
+    requestAnimationFrame(animateSky);
+
+}
+
+requestAnimationFrame(animateSky);
+
+
+
+        /* ========================================
+           19. KOMPONEN DASAR ILUSTRASI SVG
+        ======================================== */
+
+        const g = "#bd9959";
+        const v = "#758c69";
+        const p = "#c99bb2";
+        const l = "#aa98c4";
+
+
+        const star = (x, y, scale = 1) => `
+
+            <path
+
+                transform="translate(${x} ${y}) scale(${scale})"
+
+                d="M0-10 L2-2 10 0 2 2 0 10 -2 2 -10 0 -2-2Z"
+
+                fill="${g}"
+
+            />
+
+        `;
+
+
+        const dust = Array.from(
+
+            { length: 12 },
+
+            (_, i) => star(
+
+                12 + i * 43 % 155,
+
+                9 + i * 29 % 100,
+
+                0.25
+
+            )
+
+        ).join("");
+
+
+        const moon = `
+
+            <path
+
+                d="M99 9 A43 43 0 1 0 121 85 A38 38 0 0 1 99 9"
+
+                fill="${g}"
+
+            />
+
+        `;
+
+
+        const flower = (x, y, color, scale = 1) => `
+
+            <g transform="translate(${x} ${y}) scale(${scale})">
+
+                <g class="bloom">
+
+                    ${Array.from(
+
+                        { length: 8 },
+
+                        (_, i) => `
+
+                            <ellipse
+
+                                cy="-9"
+
+                                rx="5.5"
+
+                                ry="11"
+
+                                transform="rotate(${i * 45})"
+
+                                fill="${color}"
+
+                            />
+
+                        `
+
+                    ).join("")}
+
+                    <circle r="5" fill="${g}"/>
+
+                </g>
+
+            </g>
+
+        `;
+
+
+        const stem = (x, y) => `
+
+            <path
+
+                d="M90 120 Q${x} 90 ${x} ${y}"
+
+                fill="none"
+
+                stroke="${v}"
+
+                stroke-width="2"
+
+            />
+
+        `;
+
+
+        const svg = content => `
+
+            <svg
+
+                class="art"
+
+                viewBox="0 0 180 125"
+
+                xmlns="http://www.w3.org/2000/svg">
+
+                ${content}
+
+            </svg>
+
+        `;
+
+
+        /* ========================================
+           20. ILUSTRASI UNIK SETIAP HALAMAN
+        ======================================== */
+
+        const arts = [
+
+
+            /* HALAMAN 01 — Orbit Bintang */
+
+            `
+
+                <g class="spin">
+
+                    <circle
+
+                        cx="90" cy="60" r="45"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                        stroke-dasharray="2 5"
+
+                    />
+
+                    <ellipse
+
+                        cx="90" cy="60"
+
+                        rx="65" ry="25"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                    />
+
+                    ${star(25, 60)}
+
+                    ${star(155, 60)}
+
+                </g>
+
+                <g class="glow">
+
+                    ${star(90, 60, 3)}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 02 — Bulan dan Awan */
+
+            `
+
+                <g class="motion">
+
+                    ${moon}
+
+                    <g fill="${l}" opacity="0.6">
+
+                        <ellipse cx="65" cy="100" rx="40" ry="9"/>
+
+                        <ellipse cx="100" cy="94" rx="35" ry="12"/>
+
+                        <ellipse cx="130" cy="103" rx="25" ry="8"/>
+
+                    </g>
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 03 — Bunga Pertama */
+
+            `
+
+                <g class="sway">
+
+                    ${stem(90, 45)}
+
+                    ${flower(90, 45, p, 1.5)}
+
+                    <ellipse
+
+                        cx="75" cy="85"
+
+                        rx="17" ry="5"
+
+                        transform="rotate(35 75 85)"
+
+                        fill="${v}"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 04 — Padang Bunga */
+
+            `
+
+                <g class="sway">
+
+                    ${[30, 60, 90, 120, 150].map(
+
+                        (x, i) =>
+
+                            stem(x, 35 + i % 2 * 25) +
+
+                            flower(
+
+                                x,
+
+                                35 + i % 2 * 25,
+
+                                i % 2 ? p : l,
+
+                                0.8
+
+                            )
+
+                    ).join("")}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 05 — Kupu-Kupu */
+
+            `
+
+                <g class="motion">
+
+                    <g class="wing" fill="${l}" stroke="${g}">
+
+                        <path d="M90 60 C20-25 10 65 90 70 C20 130 70 130 90 70Z"/>
+
+                        <path d="M90 60 C160-25 170 65 90 70 C160 130 110 130 90 70Z"/>
+
+                    </g>
+
+                    <path
+
+                        d="M90 45 V85 M90 45 L82 33 M90 45 L98 33"
+
+                        stroke="${g}"
+
+                        fill="none"
+
+                        stroke-width="2"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 06 — Pohon Musim */
+
+            `
+
+                <g class="sway">
+
+                    <path
+
+                        d="M90 120 V35 M90 75 L45 35 M90 65 L135 30"
+
+                        stroke="#8b7050"
+
+                        stroke-width="4"
+
+                    />
+
+                    ${Array.from(
+
+                        { length: 18 },
+
+                        (_, i) => `
+
+                            <ellipse
+
+                                cx="${30 + i * 19 % 125}"
+
+                                cy="${20 + i * 17 % 65}"
+
+                                rx="14"
+
+                                ry="9"
+
+                                fill="${[v, g, p][i % 3]}"
+
+                            />
+
+                        `
+
+                    ).join("")}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 07 — Hujan */
+
+            `
+
+                <g fill="${l}">
+
+                    <ellipse cx="65" cy="28" rx="40" ry="15"/>
+
+                    <ellipse cx="100" cy="20" rx="35" ry="20"/>
+
+                    <ellipse cx="125" cy="32" rx="30" ry="12"/>
+
+                </g>
+
+                <g class="rain" stroke="#8ba1b8">
+
+                    ${Array.from(
+
+                        { length: 15 },
+
+                        (_, i) => `
+
+                            <path
+
+                                d="M${25 + i * 9} ${45 + i % 3 * 18} l-5 12"
+
+                                stroke-width="1.5"
+
+                            />
+
+                        `
+
+                    ).join("")}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 08 — Gerbang Taman */
+
+            `
+
+                <path
+
+                    d="M45 120 V55 A45 45 0 0 1 135 55 V120"
+
+                    fill="none"
+
+                    stroke="${g}"
+
+                    stroke-width="3"
+
+                />
+
+                ${[45, 65, 90, 115, 135].map(
+
+                    (x, i) => flower(
+
+                        x,
+
+                        20 + Math.abs(i - 2) * 20,
+
+                        p,
+
+                        0.7
+
+                    )
+
+                ).join("")}
+
+            `,
+
+
+            /* HALAMAN 09 — Buku Herbarium */
+
+            `
+
+                <g class="motion">
+
+                    <rect
+
+                        x="48" y="15"
+
+                        width="84" height="100"
+
+                        rx="4"
+
+                        fill="#e8d6b4"
+
+                        stroke="${g}"
+
+                    />
+
+                    <path
+
+                        d="M57 15 V115"
+
+                        stroke="${g}"
+
+                    />
+
+                    ${stem(90, 55)}
+
+                    ${flower(90, 55, p)}
+
+                    <rect
+
+                        x="64" y="25"
+
+                        width="58" height="80"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                        opacity="0.5"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 10 — Rasi Bintang Simbolis */
+
+            `
+
+                <rect
+
+                    x="5" y="5"
+
+                    width="170" height="115"
+
+                    rx="5"
+
+                    fill="#24324b"
+
+                />
+
+                <path
+
+                    class="constellation"
+
+                    d="M25 78 L45 44 L73 58 L92 32 L119 54 L145 27
+
+                       M73 58 L105 89 L144 79"
+
+                    fill="none"
+
+                    stroke="${g}"
+
+                />
+
+                <g class="glow">
+
+                    ${[
+
+                        [25, 78],
+
+                        [45, 44],
+
+                        [73, 58],
+
+                        [92, 32],
+
+                        [119, 54],
+
+                        [145, 27],
+
+                        [105, 89],
+
+                        [144, 79]
+
+                    ].map(point => star(...point, 0.4)).join("")}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 11 — Layang-Layang */
+
+            `
+
+                <g class="motion">
+
+                    <path
+
+                        d="M90 10 L135 50 L90 95 L45 50Z"
+
+                        fill="${l}"
+
+                        stroke="${g}"
+
+                    />
+
+                    <path
+
+                        d="M90 10 V95 M45 50 H135
+
+                           M90 95 Q65 105 90 112 T75 125"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 12 — Bulan Purnama */
+
+            `
+
+                <g class="motion">
+
+                    <circle
+
+                        cx="90" cy="60" r="44"
+
+                        fill="#e2cc94"
+
+                    />
+
+                    <g fill="#c5ac77" opacity="0.65">
+
+                        <circle cx="75" cy="45" r="10"/>
+
+                        <circle cx="108" cy="75" r="12"/>
+
+                        <circle cx="100" cy="35" r="5"/>
+
+                        <circle cx="65" cy="80" r="6"/>
+
+                    </g>
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 13 — Pegunungan Malam */
+
+            `
+
+                <rect
+
+                    x="5" y="5"
+
+                    width="170" height="115"
+
+                    rx="5"
+
+                    fill="#26334a"
+
+                />
+
+                <g class="glow">
+
+                    ${star(90, 28, 2)}
+
+                </g>
+
+                <path
+
+                    d="M5 115 L50 55 L85 115 L125 65 L175 115Z"
+
+                    fill="#87939f"
+
+                />
+
+                <path
+
+                    d="M5 115 Q90 75 175 115 V120 H5Z"
+
+                    fill="#657a80"
+
+                />
+
+            `,
+
+
+            /* HALAMAN 14 — Pintu Taman Rahasia */
+
+            `
+
+                <path
+
+                    d="M55 120 V50 A35 35 0 0 1 125 50 V120Z"
+
+                    fill="${v}"
+
+                    stroke="${g}"
+
+                    stroke-width="2"
+
+                />
+
+                <path
+
+                    d="M90 16 V120 M55 60 H125"
+
+                    stroke="#e6d5aa"
+
+                />
+
+                <circle cx="102" cy="80" r="3" fill="${g}"/>
+
+                <g class="sway">
+
+                    ${flower(35, 90, p, 0.7)}
+
+                    ${flower(145, 80, l, 0.7)}
+
+                    ${flower(45, 40, p, 0.5)}
+
+                    ${flower(135, 35, l, 0.5)}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 15 — Bunga Keemasan */
+
+            `
+
+                <g class="sway">
+
+                    ${stem(90, 40)}
+
+                    ${flower(90, 40, "#e8d6ad", 1.7)}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 16 — Buket Bunga */
+
+            `
+
+                <g class="motion">
+
+                    ${[45, 90, 135].map(
+
+                        (x, i) =>
+
+                            stem(x, 25 + i % 2 * 15) +
+
+                            flower(
+
+                                x,
+
+                                25 + i % 2 * 15,
+
+                                [p, l, "#eee2c6"][i]
+
+                            )
+
+                    ).join("")}
+
+                    <path
+
+                        d="M90 95 L60 80 V105 L90 95 L120 80 V105Z"
+
+                        fill="${g}"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 17 — Lentera Bintang */
+
+            `
+
+                <g class="motion">
+
+                    <path
+
+                        d="M90 5 V30 M90 30 L120 50 L110 100 H70 L60 50Z"
+
+                        fill="#ead4a0"
+
+                        stroke="${g}"
+
+                    />
+
+                    <g class="glow">
+
+                        ${star(90, 65, 2)}
+
+                    </g>
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 18 — Bulan Berbunga */
+
+            `
+
+                <g class="motion">
+
+                    ${moon}
+
+                    ${flower(92, 80, p, 0.7)}
+
+                    ${flower(112, 85, l, 0.6)}
+
+                    ${flower(70, 75, "#eee2c6", 0.5)}
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 19 — Lingkaran 31 Bintang */
+
+            `
+
+                <g class="spin">
+
+                    ${Array.from(
+
+                        { length: 31 },
+
+                        (_, i) => star(
+
+                            90 + 49 * Math.cos(i * 2 * Math.PI / 31),
+
+                            60 + 49 * Math.sin(i * 2 * Math.PI / 31),
+
+                            0.3
+
+                        )
+
+                    ).join("")}
+
+                </g>
+
+                <text
+
+                    x="90" y="75"
+
+                    text-anchor="middle"
+
+                    font-size="42"
+
+                    fill="${g}">
+
+                    31
+
+                </text>
+
+            `,
+
+
+            /* HALAMAN 20 — Kue Ulang Tahun */
+
+            `
+
+                <rect
+
+                    x="25" y="75"
+
+                    width="130" height="40"
+
+                    rx="6"
+
+                    fill="${l}"
+
+                />
+
+                <rect
+
+                    x="45" y="40"
+
+                    width="90" height="40"
+
+                    rx="6"
+
+                    fill="${p}"
+
+                />
+
+                ${[65, 90, 115].map(x => `
+
+                    <rect
+
+                        x="${x - 2}" y="22"
+
+                        width="4" height="18"
+
+                        fill="${g}"
+
+                    />
+
+                    <path
+
+                        class="glow"
+
+                        d="M${x} 6 q-9 15 0 15 q9 0 0-15"
+
+                        fill="#e5a13d"
+
+                    />
+
+                `).join("")}
+
+                <text
+
+                    x="90" y="66"
+
+                    text-anchor="middle"
+
+                    fill="#745778"
+
+                    font-size="22">
+
+                    31
+
+                </text>
+
+            `,
+
+
+            /* HALAMAN 21 — Surat untuk Kakak */
+
+            `
+
+                <g class="motion">
+
+                    <rect
+
+                        x="27" y="30"
+
+                        width="126" height="80"
+
+                        rx="4"
+
+                        fill="#e8d6b4"
+
+                        stroke="${g}"
+
+                    />
+
+                    <path
+
+                        d="M27 30 L90 80 L153 30
+
+                           M27 110 L65 60
+
+                           M153 110 L115 60"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                    />
+
+                    <circle
+
+                        cx="90" cy="80" r="12"
+
+                        fill="#a86f80"
+
+                    />
+
+                    <path
+
+                        d="M84 80 Q90 70 96 80 Q90 90 84 80"
+
+                        fill="#e8c9ce"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 22 — Lentera Doa */
+
+            `
+
+                <g class="motion">
+
+                    <path
+
+                        d="M90 5 V30 M58 30 H122 L112 105 H68Z"
+
+                        fill="#dfc28a"
+
+                        stroke="${g}"
+
+                    />
+
+                    <circle
+
+                        class="glow"
+
+                        cx="90" cy="65"
+
+                        r="20"
+
+                        fill="#fff0b9"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 23 — Pena Bulu */
+
+            `
+
+                <g class="motion">
+
+                    <path
+
+                        d="M45 110 Q100 85 132 14 Q63 30 45 110Z"
+
+                        fill="${l}"
+
+                        stroke="${g}"
+
+                    />
+
+                    <path
+
+                        d="M30 120 Q90 70 132 14"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                    />
+
+                    <path
+
+                        d="M60 95 L58 70
+
+                           M80 75 L75 48
+
+                           M100 52 L96 31"
+
+                        fill="none"
+
+                        stroke="${g}"
+
+                        opacity="0.7"
+
+                    />
+
+                </g>
+
+            `,
+
+
+            /* HALAMAN 24 — Taman Bulan */
+
+            `
+
+                <g class="motion">
+
+                    ${moon}
+
+                    ${[30, 50, 70, 110, 130, 150].map(
+
+                        (x, i) => flower(
+
+                            x,
+
+                            105 - i % 3 * 15,
+
+                            [p, l, "#eee2c6"][i % 3],
+
+                            0.7
+
+                        )
+
+                    ).join("")}
+
+                </g>
+
+            `
+
+        ];
+
+
+        /* ========================================
+           21. ORNAMEN HALAMAN
+        ======================================== */
+
+        const corners = `
+
+            <span class="corner tl">❧</span>
+
+            <span class="corner tr">❧</span>
+
+            <span class="corner bl">❧</span>
+
+            <span class="corner br">❧</span>
+
+        `;
+
+
+        const rule = `
+
+            <div class="rule">
+
+                ── ❦ ──
+
+            </div>
+
+        `;
+
+
+        /* ========================================
+           22. SAMPUL DEPAN
+        ======================================== */
+
+        const cover = corners + svg(`
+
+            <g class="spin">
+
+                <circle
+
+                    cx="90" cy="60" r="54"
+
+                    fill="none"
+
+                    stroke="${g}"
+
+                    stroke-dasharray="2 4"
+
+                />
+
+                ${star(90, 6, 0.6)}
+
+                ${star(144, 60, 0.6)}
+
+                ${star(36, 60, 0.6)}
+
+                ${star(90, 114, 0.6)}
+
+            </g>
+
+            ${moon}
+
+            ${dust}
+
+        `) + `
+
+            <small>THE</small>
+
+            <h2>
+
+                BOOK OF<br>
+
+                MEMORIES
+
+            </h2>
+
+            ${rule}
+
+            <p>A Celestial Garden</p>
+
+            <small>
+
+                FIRDHA FAUZIA AUDAINI
+
+            </small>
+
+            <p>01 · 12 · 1995</p>
+
+        `;
+
+
+        /* ========================================
+           23. SAMPUL BELAKANG
+        ======================================== */
+
+        const end = corners + svg(`
+
+            <g class="glow">
+
+                ${star(90, 60, 3)}
+
+            </g>
+
+            ${dust}
+
+        `) + `
+
+            <h2>The End</h2>
+
+            ${rule}
+
+            <p>
+
+                <i>
+
+                    Jika buku ini memiliki halaman terakhir,
+
+                    semoga kebahagiaanmu tidak.
+
+                </i>
+
+            </p>
+
+            <small>
+
+                FADZILLAH FAUZAN ADITYA
+
+            </small>
+
+            <p>
+
+                Your little brother, always.
+
+            </p>
+
+            <small>
+
+                01 · 12 · 2026
+
+            </small>
+
+        `;
+
+
+        /* ========================================
+           24. MEMBUAT SETIAP HALAMAN
+        ======================================== */
+
+        function createPaper(index, isBack) {
+
+            const element = document.createElement("div");
+
+            element.className =
+                "paper" + (isBack ? " back" : "");
+
+
+            // Sampul depan dan belakang.
+
+            if (index === -1 || index === 24) {
+
+                element.classList.add("cover");
+
+                element.innerHTML =
+                    index === -1 ? cover : end;
+
+                return element;
+
+            }
+
+
+            // Halaman isi buku.
+
+            const entry = entries[index];
+
+            element.innerHTML =
+
+                corners +
+
+                `<small>${entry.chapter || "✧"}</small>` +
+
+                svg(arts[index] + dust) +
+
+                `<h2>${entry.title}</h2>` +
+
+                rule +
+
+                `<p class="body"></p>` +
+
+                `<span class="num">
+
+                    — ${String(index + 1).padStart(2, "0")} —
+
+                </span>`;
+
+
+            // Membagi teks menjadi kata dan huruf.
+            // Kata tetap utuh saat teks berpindah baris.
+
+            const body = element.querySelector(".body");
+
+            entry.text.split(" ").forEach((word, i) => {
+
+                if (i > 0) {
+
+                    body.append(
+                        document.createTextNode(" ")
+                    );
+
+                }
+
+                const wordElement = document.createElement("span");
+
+                wordElement.className = "word";
+
+                for (const character of word) {
+
+                    const letter = document.createElement("span");
+
+                    letter.className = "letter";
+
+                    letter.textContent = character;
+
+                    wordElement.append(letter);
+
+                }
+
+                body.append(wordElement);
+
+            });
+
+            return element;
+
+        }
+
+
+        /* ========================================
+           25. MEMBANGUN 13 LEMBAR BUKU
+        ======================================== */
+
+        const sheets = [];
+
+        for (let i = 0; i < 13; i++) {
+
+            const sheet = document.createElement("div");
+
+            sheet.className = "sheet";
+
+            sheet.append(
+
+                createPaper(
+                    i === 0 ? -1 : 2 * i - 1,
+                    false
+                ),
+
+                createPaper(
+                    i === 12 ? 24 : 2 * i,
+                    true
+                )
+
+            );
+
+            book.append(sheet);
+
+            sheets.push(sheet);
+
+        }
+
+
+        /* ========================================
+           26. STATUS DAN POSISI BUKU
+        ======================================== */
+
+        let position = 0;
+        let busy = false;
+        let readingToken = 0;
+
+
+        function shift(position) {
+
+            if (position === 0) return -25;
+
+            if (position === 13) return 25;
+
+            return 0;
+
+        }
+
+
+        function visiblePages(position) {
+
+            if (position <= 0 || position >= 13) {
+
+                return [];
+
+            }
+
+            return [
+
+                sheets[position - 1].children[1],
+
+                sheets[position].children[0]
+
+            ];
+
+        }
+
+
+        /* ========================================
+           27. RESET HALAMAN
+        ======================================== */
+
+        function clearPage(page) {
+
+            page.classList.remove(
+                "live",
+                "paused"
+            );
+
+            page.querySelectorAll(".letter.on")
+
+                .forEach(letter => {
+
+                    letter.classList.remove("on");
+
+                });
+
+        }
+
+
+        /* ========================================
+           28. MENGATUR TATA LETAK BUKU
+        ======================================== */
+
+        function layout() {
+
+            sheets.forEach((sheet, i) => {
+
+                sheet.style.transform =
+
+                    `rotateY(${i < position ? -180 : 0}deg)`;
+
+                sheet.style.zIndex =
+
+                    i < position ? i + 1 : 30 - i;
+
+                sheet.style.visibility =
+
+                    i === position || i === position - 1
+
+                        ? "visible"
+
+                        : "hidden";
+
+            });
+
+
+            book.style.transform =
+
+                `translateX(${shift(position)}%)`;
+
+
+            prev.disabled = busy || position === 0;
+
+            next.disabled = busy || position === 13;
+
+            skip.disabled =
+
+                busy || !visiblePages(position).length;
+
+
+            next.textContent =
+
+                position === 0
+
+                    ? "Buka Buku"
+
+                    : position === 12
+
+                        ? "Tutup Buku"
+
+                        : "❯";
+
+
+            $("#count").textContent =
+
+                position === 0
+
+                    ? "Cover"
+
+                    : position === 13
+
+                        ? "The End"
+
+                        : `${position * 2 - 1}–${position * 2} / 24`;
+
+
+            $(".hint").textContent =
+
+                position === 0
+
+                    ? "A little magic awaits between these pages."
+
+                    : position === 13
+
+                        ? "Your story continues..."
+
+                        : "Every page holds a little magic.";
+
+
+            $(".progress i").style.width =
+
+                `${position / 13 * 100}%`;
+
+        }
+
+
+        /* ========================================
+           29. ANIMASI TYPEWRITER
+        ======================================== */
+
+        async function typePage(page, token) {
+
+            if (token !== readingToken) return;
+
+
+            // Ilustrasi baru muncul saat narasi dimulai.
+
+            page.classList.add("live");
+
+
+            const letters = page.querySelectorAll(".letter");
+
+
+            for (const letter of letters) {
+
+                if (token !== readingToken) return;
+
+                letter.classList.add("on");
+
+
+                if (!reduced) {
+
+                    let delay = CONFIG.typingSpeed;
+
+                    if (/[.!?]/.test(letter.textContent)) {
+
+                        delay += 240;
+
+                    } else if (/[,;]/.test(letter.textContent)) {
+
+                        delay += 110;
+
+                    }
+
+                    await wait(delay);
+
+                }
+
+            }
+
+        }
+
+
+        /* ========================================
+           30. MEMBACA KIRI LALU KANAN
+        ======================================== */
+
+        async function readSpread() {
+
+            const token = ++readingToken;
+
+            const pages = visiblePages(position);
+
+
+            for (let i = 0; i < pages.length; i++) {
+
+                await wait(
+
+                    reduced
+
+                        ? 0
+
+                        : i === 0
+
+                            ? CONFIG.leftPageDelay
+
+                            : CONFIG.rightPageDelay
+
+                );
+
+
+                if (token !== readingToken) return;
+
+                await typePage(pages[i], token);
+
+            }
+
+        }
+
+
+        /* ========================================
+           31. ANIMASI MEMBALIK HALAMAN
+        ======================================== */
+
+        async function turn(direction) {
+
+            const target = position + direction;
+
+
+            if (busy || target < 0 || target > 13) {
+
+                return;
+
+            }
+
+
+            // Musik dimulai otomatis saat buku dibuka.
+
+            if (
+
+                (position === 0 && target === 1) ||
+
+                (position === 13 && target === 12)
+
+            ) {
+
+                startMusic();
+
+            }
+
+
+            // Musik berhenti perlahan saat buku ditutup.
+
+            if (target === 0 || target === 13) {
+
+                stopMusic();
+
+            }
+
+
+            busy = true;
+
+            readingToken++;
+
+
+            prev.disabled = true;
+
+            next.disabled = true;
+
+            skip.disabled = true;
+
+
+            const oldPages = visiblePages(position);
+
+
+            oldPages.forEach(page => {
+
+                page.classList.add("paused");
+
+            });
+
+
+            visiblePages(target).forEach(clearPage);
+
+
+            const index =
+
+                direction === 1
+
+                    ? position
+
+                    : position - 1;
+
+
+            const sheet = sheets[index];
+
+
+            sheet.style.visibility = "visible";
+
+            sheet.style.zIndex = 100;
+
+
+            if (sheets[index + direction]) {
+
+                sheets[index + direction].style.visibility =
+
+                    "visible";
+
+            }
+
+
+            const isCover =
+
+                shift(position) !== shift(target);
+
+
+            const duration =
+
+                reduced
+
+                    ? 0
+
+                    : isCover
+
+                        ? CONFIG.coverDuration
+
+                        : CONFIG.pageDuration;
+
+
+            const options = {
+
+                duration: duration,
+
+                easing: "cubic-bezier(.42, 0, .25, 1)",
+
+                fill: "forwards"
+
+            };
+
+
+            const animations = [];
+
+            const shades = [];
+
+
+            if (duration && sheet.animate) {
+
+
+                // Rotasi lembaran buku.
+
+                animations.push(
+
+                    sheet.animate(
+
+                        [
+
+                            {
+
+                                transform:
+
+                                    `rotateY(${direction === 1 ? 0 : -180}deg)`
+
+                            },
+
+                            {
+
+                                transform:
+
+                                    `rotateY(${direction === 1 ? -180 : 0}deg)`
+
+                            }
+
+                        ],
+
+                        options
+
+                    )
+
+                );
+
+
+                // Pergeseran buku saat sampul dibuka.
+
+                if (isCover) {
+
+                    animations.push(
+
+                        book.animate(
+
+                            [
+
+                                {
+
+                                    transform:
+
+                                        `translateX(${shift(position)}%)`
+
+                                },
+
+                                {
+
+                                    transform:
+
+                                        `translateX(${shift(target)}%)`
+
+                                }
+
+                            ],
+
+                            options
+
+                        )
+
+                    );
+
+                }
+
+
+                // Bayangan realistis pada lembaran.
+
+                [...sheet.children].forEach(page => {
+
+                    const shade = document.createElement("div");
+
+                    shade.className = "shade";
+
+                    page.append(shade);
+
+                    shades.push(shade);
+
+
+                    animations.push(
+
+                        shade.animate(
+
+                            [
+
+                                { opacity: 0 },
+
+                                { opacity: 0.5, offset: 0.5 },
+
+                                { opacity: 0 }
+
+                            ],
+
+                            options
+
+                        )
+
+                    );
+
+                });
+
+
+                await Promise.all(
+
+                    animations.map(animation =>
+
+                        animation.finished.catch(() => {})
+
+                    )
+
+                );
+
+            }
+
+
+            // Menyelesaikan perpindahan halaman.
+
+            position = target;
+
+            busy = false;
+
+            layout();
+
+
+            animations.forEach(animation => {
+
+                animation.cancel();
+
+            });
+
+
+            shades.forEach(shade => {
+
+                shade.remove();
+
+            });
+
+
+            oldPages.forEach(clearPage);
+
+
+            readSpread();
+
+        }
+
+
+        /* ========================================
+           32. TOMBOL NAVIGASI
+        ======================================== */
+
+        prev.addEventListener("click", () => {
+
+            turn(-1);
+
+        });
+
+
+        next.addEventListener("click", () => {
+
+            turn(1);
+
+        });
+
+
+        skip.addEventListener("click", () => {
+
+            if (busy) return;
+
+            readingToken++;
+
+
+            visiblePages(position).forEach(page => {
+
+                page.classList.add("live");
+
+
+                page.querySelectorAll(".letter")
+
+                    .forEach(letter => {
+
+                        letter.classList.add("on");
+
+                    });
+
+            });
+
+        });
+
+
+        /* ========================================
+           33. NAVIGASI SWIPE PADA HP
+        ======================================== */
+
+        let touchStart = null;
+
+        let lastSwipe = -1000;
+
+
+        book.addEventListener(
+
+            "touchstart",
+
+            event => {
+
+                touchStart = event.touches[0].clientX;
+
+            },
+
+            { passive: true }
+
+        );
+
+
+        book.addEventListener(
+
+            "touchend",
+
+            event => {
+
+                if (touchStart === null) return;
+
+
+                const distance =
+
+                    event.changedTouches[0].clientX -
+
+                    touchStart;
+
+
+                touchStart = null;
+
+
+                if (Math.abs(distance) > 40) {
+
+                    lastSwipe = performance.now();
+
+                    turn(distance < 0 ? 1 : -1);
+
+                }
+
+            },
+
+            { passive: true }
+
+        );
+
+
+        book.addEventListener(
+
+            "touchcancel",
+
+            () => {
+
+                touchStart = null;
+
+            }
+
+        );
+
+
+        /* ========================================
+           34. NAVIGASI KLIK HALAMAN
+        ======================================== */
+
+        book.addEventListener("click", event => {
+
+            if (performance.now() - lastSwipe < 400) {
+
+                return;
+
+            }
+
+
+            const page = event.target.closest(".paper");
+
+
+            if (!page) return;
+
+
+            if (position === 0) {
+
+                turn(1);
+
+            } else if (position === 13) {
+
+                turn(-1);
+
+            } else {
+
+                turn(
+
+                    page.classList.contains("back")
+
+                        ? -1
+
+                        : 1
+
+                );
+
+            }
+
+        });
+
+
+        /* ========================================
+           35. NAVIGASI KEYBOARD
+        ======================================== */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "ArrowRight") {
+
+                turn(1);
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                turn(-1);
+
+            }
+
+        });
+
+
+        /* ========================================
+           36. MENJALANKAN WEBSITE
+        ======================================== */
+
+        layout();
+
+
+        /* ========================================
+           THE BOOK OF MEMORIES
+
+           A Celestial Garden
+
+           For:
+           Firdha Fauzia Audaini
+
+           From:
+           Fadzillah Fauzan Aditya
+
+           December 1st, 2026
+        ======================================== */
+
+    </script>
+
+</body>
+
+</html>
